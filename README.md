@@ -36,4 +36,4 @@ node scripts/check.mjs
 
 本站与同济大学及国豪书院官方无关。原创内容采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可。
 
-运营：微信公众号“同济大学未来技术班非官方”；联系与勘误：<anontjer@outlook.com>。
+运营：微信公众号“同济大学未来技术班非官方”；国豪野史 QQ 交流群：1109714588；联系与勘误：<anontjer@outlook.com>。
