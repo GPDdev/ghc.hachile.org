@@ -166,7 +166,7 @@ function renderWild() {
     <section class="archive-shell">
       <div class="confidence-legend">
         <span>${confidenceBadge({ confidence: '正史' })} 官方材料可核验</span>
-        <span>${confidenceBadge({ confidence: '较可信' })} 有公开记录但细节有限</span>
+        <span>${confidenceBadge({ confidence: '较可信' })} 连续记录可互证，细节仍有限</span>
         <span>${confidenceBadge({ confidence: '有争议' })} 口径或解释存在分歧</span>
         <span>${confidenceBadge({ confidence: '待考' })} 仅作线索，不当作事实</span>
       </div>
@@ -281,7 +281,7 @@ Promise.all(['data.json', 'events.json', 'group-history.json'].map((url) => fetc
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   return response.json();
 }))).then(([data, events, groupHistory]) => {
-  data.entries.push(...groupHistory.entries.map((entry) => ({ ...entry, provenance: groupHistory.provenance })));
+  data.entries.push(...groupHistory.entries.map((entry) => ({ provenance: groupHistory.provenance, ...entry })));
   archive = data;
   eventArchive = events;
   route();
