@@ -277,7 +277,7 @@ window.addEventListener('keydown', (event) => {
   }
 });
 
-Promise.all(['data.json', 'events.json', 'group-history.json'].map((url) => fetch(url).then((response) => {
+Promise.all(['data.json', 'events.json', 'group-history.json'].map((url) => fetch("/" + url).then((response) => {
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   return response.json();
 }))).then(([data, events, groupHistory]) => {
