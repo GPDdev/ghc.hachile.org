@@ -24,7 +24,9 @@
     if (!raw || !/[\u3400-\u9fff]/.test(raw)) return raw;
     const value = raw.trim().replace(/\s+/g, ' ');
     if (strings[value]) return raw.replace(raw.trim(), () => strings[value]);
-    if (!pattern || value.length>120) return raw;
+    const tally = /^(\d+) 条$/.exec(value);
+    if (tally && strings['{} 条']) return strings['{} 条'].replace('{}', tally[1]);
+    if (!pattern || value.length > 24) return raw;
     return raw.replace(pattern, term => strings[term]);
   }
   function apply(node) {
@@ -56,6 +58,14 @@
       } else change.addedNodes.forEach(apply);
     }
   });
+  // Hash navigation also changes the page title after the first render.
+  function localizeTitle() {
+    const title = document.title.split('｜').map(text => strings[text] || text).join(' | ');
+    const translated = strings[document.title] || title;
+    if (translated !== document.title) document.title = translated;
+  }
+  localizeTitle();
+  new MutationObserver(localizeTitle).observe(document.querySelector('title'), { childList:true, subtree:true, characterData:true });
   apply(document.body);
   observer.observe(document.body, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','alt']});
 })();
